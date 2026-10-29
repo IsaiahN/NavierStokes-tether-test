@@ -1,7 +1,20 @@
 /-
-Copyright (c) 2026. All rights reserved.
+Copyright (c) 2026 Isaiah Nwukor. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Isaiah Nwukor
+-/
+import NSTetherTest.StructureNavierStokes
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
-The Clay Millennium Problem, statement (A), written down as a Lean proposition.
+/-!
+# The Clay Millennium Problem, Statement (A)
+
+Statement (A) of the Clay problem, written down as a Lean proposition.
 
 This fixes the target before any further search: the theorems in `NSTetherTest.lean`
 are conditional statements about a solution assumed to exist for all time, and they
@@ -14,13 +27,6 @@ implies the other in infinite dimensions, and (A) implies both.
 Reference: C. Fefferman, "Existence and smoothness of the Navier-Stokes equation",
 Clay Mathematics Institute official problem description (2000), statement (A).
 -/
-import NSTetherTest.StructureNavierStokes
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 open Real Set MeasureTheory SchwartzMap
 open scoped ContDiff

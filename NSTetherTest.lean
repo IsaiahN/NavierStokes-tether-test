@@ -1,7 +1,14 @@
 /-
-Copyright (c) 2026. All rights reserved.
+Copyright (c) 2026 Isaiah Nwukor. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Isaiah Nwukor
+-/
+import NSTetherTest.LittlewoodPaley
+import NSTetherTest.StructureNavierStokes
+import NSTetherTest.Clay
 
-The Tether Composition: Navier-Stokes Regularity
+/-!
+# The Tether Composition: Navier-Stokes Regularity
 
 This file composes the LP/Besov bound (from the Littlewood-Paley file)
 with the conditional gradient bound (from Verreault's formalization).
@@ -10,9 +17,6 @@ Imports:
 1. The LP/Besov file (NSTetherTest/LittlewoodPaley.lean)
 2. The BKM-type gradient bound (NSTetherTest/StructureNavierStokes.lean, from Zenodo 22902768)
 -/
-import NSTetherTest.LittlewoodPaley
-import NSTetherTest.StructureNavierStokes
-import NSTetherTest.Clay
 
 open Real Set MeasureTheory
 

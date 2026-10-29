@@ -1,7 +1,19 @@
 /-
-Copyright (c) 2026. All rights reserved.
+Copyright (c) 2026 Isaiah Nwukor. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Isaiah Nwukor
+-/
+import Mathlib.Analysis.Fourier.FourierTransform
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Distribution.FourierMultiplier
+import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import Mathlib.Data.Int.Log
 
-Littlewood–Paley Theory and Besov Spaces
+/-!
+# Littlewood-Paley Theory and Besov Spaces
 
 This file defines the LP projectors and the critical Besov norm from
 Mathlib primitives, and proves the L² Littlewood-Paley estimates, Bernstein's
@@ -19,14 +31,6 @@ References:
 - Tao, "247B Notes 1-2" (2016), Theorem 8.4 (Square function),
   Theorem 8.5 (Bernstein).
 -/
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Distribution.FourierMultiplier
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Data.Int.Log
 
 open Real MeasureTheory FourierTransform SchwartzMap LineDeriv
 open scoped ContDiff InnerProductSpace
@@ -686,7 +690,7 @@ lemma summable_norm_sq_dyadicBumpScaled (ξ : ℝ³) :
   by_cases hξ : ξ = 0
   · subst hξ
     have h0 : ∀ j : ℤ, dyadicBumpScaled j 0 = 0 := fun j =>
-      dyadicBumpScaled_eq_zero_of_le' j (by simp; positivity)
+      dyadicBumpScaled_eq_zero_of_le' j (by rw [norm_zero]; positivity)
     simp [h0]
   · exact summable_of_ne_finset_zero (s := {Int.log 2 ‖ξ‖ - 1, Int.log 2 ‖ξ‖})
       fun j hj => by simp [dyadicBumpScaled_eq_zero_of_not_mem ξ hξ j hj]
@@ -697,7 +701,7 @@ lemma sum_norm_sq_dyadicBumpScaled_le (ξ : ℝ³) (s : Finset ℤ) :
   by_cases hξ : ξ = 0
   · subst hξ
     have h0 : ∀ j : ℤ, dyadicBumpScaled j 0 = 0 := fun j =>
-      dyadicBumpScaled_eq_zero_of_le' j (by simp; positivity)
+      dyadicBumpScaled_eq_zero_of_le' j (by rw [norm_zero]; positivity)
     simp [h0]
   set m := Int.log 2 ‖ξ‖
   have hle : ∀ j, ‖dyadicBumpScaled j ξ‖ ^ 2 ≤ 1 := fun j =>

@@ -1,6 +1,17 @@
 /-
-Copyright (c) 2026 Tomy Verreault (Spockoo). All rights reserved.
+Copyright (c) 2026 Tomy Verreault. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tomy Verreault, Isaiah Nwukor
+-/
+import Mathlib.Analysis.Calculus.FDeriv.Add
+import Mathlib.Analysis.Calculus.FDeriv.Linear
+import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.Calculus.FDeriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+
+/-!
+# Structure of the 3D Navier-Stokes Equations
 
 Author: Tomy Verreault (Spockoo)
 ORCID: 0009-0007-1990-5271
@@ -33,12 +44,6 @@ velocity gradient is uniformly bounded on [0,T]. The actual Beale-Kato-Majda
 theorem (integral hypothesis ∫₀ᵀ ‖ω‖_∞ dt < ∞, proved via a logarithmic Sobolev
 inequality and Gronwall) is not formalized here.
 -/
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Linear
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.FDeriv.Pow
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
 
 open Real Set
 
@@ -52,7 +57,8 @@ noncomputable def partial_deriv (u : ℝ → g → g) (i : Fin 3) (x : g) : g :=
 
 /-- Divergence of a velocity field (∇ · u) -/
 noncomputable def div_3d (u : g → g) (x : g) : ℝ :=
-  (partial_deriv (fun _ => u) 0 x 0) + (partial_deriv (fun _ => u) 1 x 1) + (partial_deriv (fun _ => u) 2 x 2)
+  (partial_deriv (fun _ => u) 0 x 0) + (partial_deriv (fun _ => u) 1 x 1) +
+    (partial_deriv (fun _ => u) 2 x 2)
 
 /-- Kinematic incompressibility condition (∇ · u = 0) -/
 def IsIncompressible (u : g → g) : Prop :=
@@ -99,7 +105,8 @@ def NavierStokes3DSystem (u : ℝ → g → g) (p : ℝ → g → ℝ) (nu : ℝ
 
 /-- VORTICITY TRANSPORT EQUATION AND VECTOR STRETCHING:
     ∂ₜω + (u · ∇)ω = Sω + νΔω. -/
-def VorticityTransportEquation (u : ℝ → g → g) (omega : ℝ → g → g) (nu : ℝ) (_h_nu : 0 < nu) : Prop :=
+def VorticityTransportEquation (u : ℝ → g → g) (omega : ℝ → g → g) (nu : ℝ) (_h_nu : 0 < nu) :
+    Prop :=
   ∀ t x,
     let S := strain_tensor (u t) x
     let stretching_term : g :=
